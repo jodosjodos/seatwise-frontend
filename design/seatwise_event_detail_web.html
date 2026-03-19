@@ -1,0 +1,358 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#08090E;color:#fff;}
+.nav{background:#08090E;border-bottom:1px solid #1A1A26;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo-wrap{display:flex;align-items:center;gap:9px;}
+.logo-icon{background:#1A2E10;border-radius:9px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+.logo-text span{color:#39D353;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-size:13px;font-weight:500;color:#6B6B88;cursor:pointer;}
+.nav-link.active{color:#fff;position:relative;}
+.nav-link.active::after{content:'';position:absolute;bottom:-22px;left:0;right:0;height:2px;background:#39D353;border-radius:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-ghost{background:transparent;color:#B0B0C8;font-size:13px;font-weight:600;padding:8px 18px;border-radius:9px;border:1px solid #2A2A3A;cursor:pointer;}
+.btn-primary{background:#39D353;color:#061008;font-size:13px;font-weight:700;padding:9px 20px;border-radius:9px;border:none;cursor:pointer;}
+.notif-btn{width:36px;height:36px;background:#111120;border:1px solid #1E1E2E;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;}
+.notif-dot{width:7px;height:7px;background:#E24B4A;border-radius:50%;position:absolute;top:6px;right:6px;border:1.5px solid #08090E;}
+.page-wrap{max-width:1280px;margin:0 auto;padding:32px 48px 64px;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+.bc-item{font-size:12px;color:#6B6B88;cursor:pointer;}
+.bc-item:hover{color:#39D353;}
+.bc-sep{font-size:12px;color:#3A3A50;}
+.bc-current{font-size:12px;color:#B0B0C8;}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;}
+.hero-img-wrap{position:relative;border-radius:20px;overflow:hidden;margin-bottom:28px;}
+.hero-img{width:100%;height:400px;object-fit:cover;display:block;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,14,.7) 0%,transparent 50%);}
+.hero-badges{position:absolute;top:20px;left:20px;display:flex;gap:8px;}
+.hero-badge-featured{background:#39D353;color:#061008;font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;}
+.hero-badge-cat{background:rgba(8,9,14,.75);border:1px solid #2A2A3A;color:#B0B0C8;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;}
+.hero-actions{position:absolute;top:20px;right:20px;display:flex;gap:8px;}
+.hero-action-btn{width:38px;height:38px;background:rgba(8,9,14,.75);border:1px solid #2A2A3A;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.event-title{font-size:32px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:12px;line-height:1.2;}
+.meta-row{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:24px;}
+.meta-item{display:flex;align-items:center;gap:7px;}
+.meta-txt{font-size:13px;color:#B0B0C8;}
+.meta-txt strong{color:#fff;font-weight:700;}
+.section-divider{border:none;border-top:1px solid #1A1A26;margin:28px 0;}
+.section-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:16px;}
+.description{font-size:14px;color:#B0B0C8;line-height:1.8;margin-bottom:0;}
+.tags-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.tag{background:#1A1A2E;border:1px solid #2A2A3A;color:#B0B0C8;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;}
+.venue-card{background:#111120;border:1px solid #1E1E2E;border-radius:16px;padding:20px;margin-bottom:0;}
+.venue-name{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;}
+.venue-addr{font-size:12px;color:#6B6B88;margin-bottom:14px;}
+.venue-map{width:100%;height:140px;background:#0E0E1A;border-radius:12px;border:1px solid #2A2A3A;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden;}
+.venue-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.venue-stat{background:#0E0E1A;border-radius:10px;padding:10px 12px;text-align:center;}
+.venue-stat-val{font-size:15px;font-weight:800;color:#39D353;}
+.venue-stat-lbl{font-size:9px;color:#6B6B88;margin-top:2px;}
+.organizer{display:flex;align-items:center;gap:14px;}
+.org-avatar{width:48px;height:48px;border-radius:12px;background:#1A2E10;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#39D353;flex-shrink:0;}
+.org-name{font-size:14px;font-weight:700;color:#fff;}
+.org-sub{font-size:11px;color:#6B6B88;margin-top:2px;}
+.org-verified{display:inline-flex;align-items:center;gap:4px;background:rgba(57,211,83,.1);border:1px solid rgba(57,211,83,.2);border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700;color:#39D353;margin-top:5px;}
+
+/* STICKY BOOKING CARD */
+.booking-card{background:#111120;border:1px solid #1E1E2E;border-radius:20px;padding:24px;position:sticky;top:20px;}
+.booking-card-title{font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;}
+.booking-card-sub{font-size:12px;color:#6B6B88;margin-bottom:20px;}
+.sections-label{font-size:10px;font-weight:700;color:#6B6B88;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.section-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.sec-card{background:#0E0E1A;border:1.5px solid #2A2A3A;border-radius:12px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
+.sec-card.active{border-color:#39D353;background:rgba(57,211,83,.05);}
+.sec-left{}
+.sec-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;}
+.sec-avail{font-size:11px;color:#6B6B88;}
+.sec-right{text-align:right;}
+.sec-price{font-size:16px;font-weight:800;color:#fff;}
+.sec-card.active .sec-price{color:#39D353;}
+.sec-per{font-size:10px;color:#6B6B88;}
+.qty-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.qty-label{font-size:13px;font-weight:600;color:#B0B0C8;}
+.qty-ctrl{display:flex;align-items:center;gap:12px;}
+.qty-btn{width:32px;height:32px;border-radius:8px;background:#1A1A2E;border:1px solid #2A2A3A;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.qty-val{font-size:16px;font-weight:800;color:#fff;min-width:20px;text-align:center;}
+.order-summary{background:#0E0E1A;border-radius:12px;padding:14px 16px;margin-bottom:16px;}
+.order-row{display:flex;justify-content:space-between;margin-bottom:8px;}
+.order-lbl{font-size:12px;color:#6B6B88;}
+.order-val{font-size:12px;color:#B0B0C8;font-weight:600;}
+.order-div{border:none;border-top:1px solid #1A1A2E;margin:10px 0;}
+.order-total-lbl{font-size:13px;font-weight:700;color:#fff;}
+.order-total-val{font-size:16px;font-weight:800;color:#39D353;}
+.btn-book-full{width:100%;background:#39D353;color:#061008;font-size:15px;font-weight:800;padding:15px;border-radius:13px;border:none;cursor:pointer;margin-bottom:10px;}
+.btn-seat-map{width:100%;background:transparent;color:#39D353;font-size:13px;font-weight:700;padding:12px;border-radius:13px;border:1.5px solid #39D353;cursor:pointer;}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;}
+.secure-txt{font-size:11px;color:#3A3A52;}
+.timer-warn{background:#1A1208;border:1px solid #3A2A10;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.timer-warn-txt{font-size:11px;color:#EF9F27;font-weight:600;}
+
+/* RELATED */
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.rel-card{border-radius:14px;overflow:hidden;background:#111120;border:1px solid #1E1E2E;}
+.rel-img{width:100%;height:130px;object-fit:cover;display:block;}
+.rel-body{padding:12px;}
+.rel-cat{font-size:9px;font-weight:700;margin-bottom:4px;}
+.rel-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.3;}
+.rel-meta{font-size:10px;color:#6B6B88;margin-bottom:8px;}
+.rel-price{font-size:13px;font-weight:800;color:#39D353;}
+</style>
+
+<div style="background:#08090E;">
+
+<!-- NAV -->
+<div class="nav">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+        <path d="M6 14C6 12.9 6.9 12 8 12H32C33.1 12 34 12.9 34 14V18C32.9 18 32 18.9 32 20C32 21.1 32.9 22 34 22V26C34 27.1 33.1 28 32 28H8C6.9 28 6 27.1 6 26V22C7.1 22 8 21.1 8 20C8 18.9 7.1 18 6 18V14Z" fill="#39D353"/>
+        <circle cx="14" cy="20" r="2" fill="#061008"/>
+        <rect x="18" y="16" width="9" height="2" rx="1" fill="#061008"/>
+        <rect x="18" y="21" width="6" height="2" rx="1" fill="#061008"/>
+      </svg>
+    </div>
+    <div class="logo-text">Seat<span>wise</span></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active">Events</div>
+    <div class="nav-link">My tickets</div>
+    <div class="nav-link">Venues</div>
+    <div class="nav-link">Notifications</div>
+  </div>
+  <div class="nav-right">
+    <div class="notif-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#B0B0C8" stroke-width="1.8" stroke-linecap="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="#B0B0C8" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div class="notif-dot"></div>
+    </div>
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-primary">Get started</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="bc-item">Home</div>
+    <div class="bc-sep">›</div>
+    <div class="bc-item">Events</div>
+    <div class="bc-sep">›</div>
+    <div class="bc-item">Concerts</div>
+    <div class="bc-sep">›</div>
+    <div class="bc-current">Kigali Music Festival 2026</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT COLUMN -->
+    <div>
+      <!-- HERO IMAGE -->
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&q=80" alt="Kigali Music Festival"/>
+        <div class="hero-overlay"></div>
+        <div class="hero-badges">
+          <div class="hero-badge-featured">Featured</div>
+          <div class="hero-badge-cat">Concerts</div>
+        </div>
+        <div class="hero-actions">
+          <div class="hero-action-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#B0B0C8" stroke-width="1.5"/></svg>
+          </div>
+          <div class="hero-action-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="3" stroke="#B0B0C8" stroke-width="1.5"/><circle cx="6" cy="12" r="3" stroke="#B0B0C8" stroke-width="1.5"/><circle cx="18" cy="19" r="3" stroke="#B0B0C8" stroke-width="1.5"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke="#B0B0C8" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- TITLE & META -->
+      <div class="event-title">Kigali Music Festival 2026</div>
+      <div class="meta-row">
+        <div class="meta-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="3" stroke="#39D353" stroke-width="1.5"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#39D353" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div class="meta-txt"><strong>July 15, 2026</strong> · 18:00 EAT</div>
+        </div>
+        <div class="meta-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#39D353" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="#39D353" stroke-width="1.5"/></svg>
+          <div class="meta-txt"><strong>Kigali Arena</strong>, KN 4 Ave, Kigali</div>
+        </div>
+        <div class="meta-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#39D353" stroke-width="1.5"/><circle cx="9" cy="7" r="4" stroke="#39D353" stroke-width="1.5"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#39D353" stroke-width="1.5"/></svg>
+          <div class="meta-txt"><strong>10,000</strong> capacity</div>
+        </div>
+        <div class="meta-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#EF9F27" stroke-width="1.5" fill="rgba(239,159,39,.2)"/></svg>
+          <div class="meta-txt"><strong style="color:#EF9F27;">4.8</strong> · 1,240 reviews</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- ABOUT -->
+      <div class="section-title">About this event</div>
+      <div class="description">The Kigali Music Festival is East Africa's premier annual music celebration, bringing together local and international artists for three unforgettable days of live performances, cultural exchange, and community celebration at the iconic Kigali Arena.</div>
+      <div class="description" style="margin-top:12px;">Featuring artists from Rwanda, Kenya, Uganda, Nigeria, and beyond — this year's lineup includes Afrobeats, jazz, traditional Rwandan music, and contemporary pop. Gates open at 16:00 EAT. Food and beverages available on-site. All ages welcome.</div>
+      <div class="tags-row">
+        <div class="tag">Afrobeats</div>
+        <div class="tag">Live music</div>
+        <div class="tag">Cultural</div>
+        <div class="tag">3 days</div>
+        <div class="tag">All ages</div>
+        <div class="tag">Food & drinks</div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- VENUE -->
+      <div class="section-title">Venue</div>
+      <div class="venue-card">
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="flex:1;">
+            <div class="venue-name">Kigali Arena</div>
+            <div class="venue-addr">KN 4 Ave, Nyarugenge, Kigali, Rwanda</div>
+            <div class="venue-stats">
+              <div class="venue-stat"><div class="venue-stat-val">10,000</div><div class="venue-stat-lbl">Capacity</div></div>
+              <div class="venue-stat"><div class="venue-stat-val">Stadium</div><div class="venue-stat-lbl">Layout type</div></div>
+              <div class="venue-stat"><div class="venue-stat-val">Yes</div><div class="venue-stat-lbl">Accessible</div></div>
+              <div class="venue-stat"><div class="venue-stat-val">3</div><div class="venue-stat-lbl">Sections</div></div>
+            </div>
+          </div>
+          <div style="width:160px;height:120px;background:#0E0E1A;border-radius:12px;border:1px solid #2A2A3A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex-shrink:0;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="rgba(57,211,83,.15)" stroke="#39D353" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" fill="#39D353"/></svg>
+            <div style="font-size:11px;color:#39D353;font-weight:700;">View on map</div>
+            <div style="font-size:9px;color:#6B6B88;">Kigali Arena</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- ORGANIZER -->
+      <div class="section-title">Organizer</div>
+      <div class="organizer">
+        <div class="org-avatar">KE</div>
+        <div>
+          <div class="org-name">Kigali Events Ltd</div>
+          <div class="org-sub">Professional event organizer · Est. 2018</div>
+          <div class="org-verified">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#39D353" stroke-width="2.5" stroke-linecap="round"/></svg>
+            Verified organizer
+          </div>
+        </div>
+        <button class="btn-ghost" style="margin-left:auto;font-size:12px;padding:7px 16px;">View profile</button>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- RELATED -->
+      <div class="section-title">More events you may like</div>
+      <div class="related-grid">
+        <div class="rel-card">
+          <img class="rel-img" src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80" alt="jazz"/>
+          <div class="rel-body">
+            <div class="rel-cat" style="color:#39D353;">Concerts</div>
+            <div class="rel-title">Kigali Jazz Festival</div>
+            <div class="rel-meta">Serena Hotel · Jul 20</div>
+            <div class="rel-price">15,000 RWF</div>
+          </div>
+        </div>
+        <div class="rel-card">
+          <img class="rel-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80" alt="fest"/>
+          <div class="rel-body">
+            <div class="rel-cat" style="color:#5DCAA5;">Festival</div>
+            <div class="rel-title">Nyamata Cultural Festival</div>
+            <div class="rel-meta">Nyamata · Nov 1</div>
+            <div class="rel-price">Free</div>
+          </div>
+        </div>
+        <div class="rel-card">
+          <img class="rel-img" src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=400&q=80" alt="theatre"/>
+          <div class="rel-body">
+            <div class="rel-cat" style="color:#ED93B1;">Theatre</div>
+            <div class="rel-title">Isoko Cultural Night</div>
+            <div class="rel-meta">Inema Arts Center · Oct 3</div>
+            <div class="rel-price">10,000 RWF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — BOOKING CARD -->
+    <div>
+      <div class="booking-card">
+        <div class="booking-card-title">Reserve your seats</div>
+        <div class="booking-card-sub">Select a section and quantity to continue</div>
+
+        <div class="timer-warn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#EF9F27" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="#EF9F27" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div class="timer-warn-txt">Seats held for only 5 minutes after selection</div>
+        </div>
+
+        <div class="sections-label">Choose section</div>
+        <div class="section-cards">
+          <div class="sec-card active">
+            <div class="sec-left">
+              <div class="sec-name">VIP</div>
+              <div class="sec-avail">100 seats available</div>
+            </div>
+            <div class="sec-right">
+              <div class="sec-price">50,000 RWF</div>
+              <div class="sec-per">per seat</div>
+            </div>
+          </div>
+          <div class="sec-card">
+            <div class="sec-left">
+              <div class="sec-name">Premium</div>
+              <div class="sec-avail">320 seats available</div>
+            </div>
+            <div class="sec-right">
+              <div class="sec-price">35,000 RWF</div>
+              <div class="sec-per">per seat</div>
+            </div>
+          </div>
+          <div class="sec-card">
+            <div class="sec-left">
+              <div class="sec-name">General admission</div>
+              <div class="sec-avail">4,380 seats available</div>
+            </div>
+            <div class="sec-right">
+              <div class="sec-price">20,000 RWF</div>
+              <div class="sec-per">per seat</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <div class="qty-label">Number of seats</div>
+          <div class="qty-ctrl">
+            <div class="qty-btn">−</div>
+            <div class="qty-val">2</div>
+            <div class="qty-btn">+</div>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div class="order-row"><div class="order-lbl">VIP × 2 seats</div><div class="order-val">100,000 RWF</div></div>
+          <div class="order-row"><div class="order-lbl">Service fee</div><div class="order-val">2,000 RWF</div></div>
+          <div class="order-div"></div>
+          <div class="order-row" style="margin-bottom:0;">
+            <div class="order-total-lbl">Total</div>
+            <div class="order-total-val">102,000 RWF</div>
+          </div>
+        </div>
+
+        <button class="btn-book-full">Choose seats on map →</button>
+        <button class="btn-seat-map">View full seat map</button>
+
+        <div class="secure-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V6l-8-4z" stroke="#3A3A52" stroke-width="1.5"/></svg>
+          <div class="secure-txt">Secured by SSL · Pay with MTN MoMo or Airtel Money</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>

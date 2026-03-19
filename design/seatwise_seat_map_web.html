@@ -1,0 +1,339 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#08090E;color:#fff;}
+.nav{background:#08090E;border-bottom:1px solid #1A1A26;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo-wrap{display:flex;align-items:center;gap:9px;}
+.logo-icon{background:#1A2E10;border-radius:9px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+.logo-text span{color:#39D353;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-size:13px;font-weight:500;color:#6B6B88;cursor:pointer;}
+.nav-link.active{color:#fff;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-ghost{background:transparent;color:#B0B0C8;font-size:13px;font-weight:600;padding:8px 18px;border-radius:9px;border:1px solid #2A2A3A;cursor:pointer;}
+.btn-primary{background:#39D353;color:#061008;font-size:13px;font-weight:700;padding:9px 20px;border-radius:9px;border:none;cursor:pointer;}
+
+.page-wrap{max-width:1400px;margin:0 auto;padding:28px 48px 48px;}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.top-bar-left{display:flex;align-items:center;gap:14px;}
+.back-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:#6B6B88;cursor:pointer;font-weight:600;}
+.back-btn:hover{color:#39D353;}
+.event-pill{background:#111120;border:1px solid #1E1E2E;border-radius:10px;padding:8px 16px;}
+.event-pill-name{font-size:13px;font-weight:700;color:#fff;}
+.event-pill-meta{font-size:10px;color:#6B6B88;margin-top:1px;}
+.timer-box{background:#1A1208;border:1px solid #3A2A10;border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:10px;}
+.timer-lbl{font-size:11px;color:#EF9F27;font-weight:600;}
+.timer-val{font-size:22px;font-weight:800;color:#EF9F27;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;}
+
+.layout{display:grid;grid-template-columns:220px 1fr 300px;gap:20px;align-items:start;}
+
+/* SECTION PANEL */
+.section-panel{background:#111120;border:1px solid #1E1E2E;border-radius:16px;padding:18px;}
+.panel-title{font-size:12px;font-weight:700;color:#6B6B88;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;}
+.sec-btn{width:100%;background:#0E0E1A;border:1.5px solid #2A2A3A;border-radius:11px;padding:12px 14px;margin-bottom:8px;cursor:pointer;text-align:left;}
+.sec-btn.active{border-color:#39D353;background:rgba(57,211,83,.06);}
+.sec-btn-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;}
+.sec-btn.active .sec-btn-name{color:#39D353;}
+.sec-btn-info{display:flex;justify-content:space-between;align-items:center;}
+.sec-btn-price{font-size:12px;font-weight:800;color:#B0B0C8;}
+.sec-btn.active .sec-btn-price{color:#39D353;}
+.sec-btn-avail{font-size:10px;color:#6B6B88;}
+.sec-divider{border:none;border-top:1px solid #1A1A26;margin:14px 0;}
+.legend-title{font-size:10px;font-weight:700;color:#6B6B88;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.legend-items{display:flex;flex-direction:column;gap:8px;}
+.leg-item{display:flex;align-items:center;gap:8px;}
+.leg-swatch{width:18px;height:18px;border-radius:4px;flex-shrink:0;}
+.leg-lbl{font-size:12px;color:#B0B0C8;}
+.zoom-row{display:flex;gap:6px;margin-top:14px;}
+.zoom-btn{flex:1;background:#0E0E1A;border:1px solid #2A2A3A;border-radius:8px;padding:7px;text-align:center;font-size:16px;font-weight:700;color:#B0B0C8;cursor:pointer;}
+
+/* SEAT MAP AREA */
+.map-area{background:#111120;border:1px solid #1E1E2E;border-radius:16px;padding:24px;overflow:hidden;}
+.stage{background:#1A2E10;border:1px solid #39D353;border-radius:8px;padding:10px;text-align:center;margin-bottom:28px;width:60%;margin-left:auto;margin-right:auto;}
+.stage-lbl{font-size:11px;font-weight:700;color:#39D353;letter-spacing:.1em;text-transform:uppercase;}
+
+.section-label-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.section-zone-label{font-size:10px;font-weight:700;color:#6B6B88;text-transform:uppercase;letter-spacing:.08em;}
+.section-zone-line{flex:1;height:1px;background:#1A1A26;}
+
+.seat-grid-wrap{margin-bottom:20px;}
+.seat-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.row-label{width:18px;font-size:10px;font-weight:700;color:#3A3A52;text-align:center;flex-shrink:0;}
+.seat{width:22px;height:22px;border-radius:5px;cursor:pointer;flex-shrink:0;transition:transform .1s;}
+.seat:hover{transform:scale(1.15);}
+.seat.av{background:#1E4A1E;border:1.5px solid #39D353;}
+.seat.sel{background:#39D353;border:1.5px solid #39D353;}
+.seat.lk{background:#3A2008;border:1.5px solid #EF9F27;}
+.seat.so{background:#1A1A26;border:1.5px solid #2A2A3A;cursor:not-allowed;}
+.seat.so:hover{transform:none;}
+.seat-gap{width:12px;flex-shrink:0;}
+.col-labels{display:flex;align-items:center;gap:5px;margin-bottom:6px;padding-left:23px;}
+.col-lbl{width:22px;text-align:center;font-size:9px;color:#3A3A52;font-weight:600;}
+
+/* ORDER PANEL */
+.order-panel{background:#111120;border:1px solid #1E1E2E;border-radius:16px;padding:20px;}
+.order-title{font-size:15px;font-weight:800;color:#fff;margin-bottom:4px;}
+.order-sub{font-size:11px;color:#6B6B88;margin-bottom:18px;}
+.selected-seats{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.seat-tag{background:#0E1A0A;border:1px solid #1E3A14;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;}
+.seat-tag-info{display:flex;flex-direction:column;gap:2px;}
+.seat-tag-name{font-size:12px;font-weight:700;color:#fff;}
+.seat-tag-section{font-size:10px;color:#6B6B88;}
+.seat-tag-price{font-size:13px;font-weight:800;color:#39D353;}
+.seat-tag-remove{width:22px;height:22px;background:#1A1A26;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.empty-seats{background:#0E0E1A;border:1px dashed #2A2A3A;border-radius:10px;padding:20px;text-align:center;}
+.empty-txt{font-size:12px;color:#3A3A52;}
+.order-summary{background:#0E0E1A;border-radius:12px;padding:14px;margin-bottom:16px;}
+.order-row{display:flex;justify-content:space-between;margin-bottom:7px;}
+.order-lbl{font-size:12px;color:#6B6B88;}
+.order-val{font-size:12px;color:#B0B0C8;font-weight:600;}
+.order-div{border:none;border-top:1px solid #1A1A26;margin:10px 0;}
+.order-total-row{display:flex;justify-content:space-between;}
+.order-total-lbl{font-size:14px;font-weight:700;color:#fff;}
+.order-total-val{font-size:18px;font-weight:800;color:#39D353;}
+.btn-proceed{width:100%;background:#39D353;color:#061008;font-size:14px;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;margin-bottom:8px;}
+.btn-clear{width:100%;background:transparent;color:#6B6B88;font-size:12px;font-weight:600;padding:10px;border-radius:12px;border:1px solid #2A2A3A;cursor:pointer;}
+.secure-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;}
+.secure-txt{font-size:10px;color:#3A3A52;}
+.seats-count-badge{background:#39D353;color:#061008;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:8px;}
+</style>
+
+<div style="background:#08090E;">
+
+<!-- NAV -->
+<div class="nav">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+        <path d="M6 14C6 12.9 6.9 12 8 12H32C33.1 12 34 12.9 34 14V18C32.9 18 32 18.9 32 20C32 21.1 32.9 22 34 22V26C34 27.1 33.1 28 32 28H8C6.9 28 6 27.1 6 26V22C7.1 22 8 21.1 8 20C8 18.9 7.1 18 6 18V14Z" fill="#39D353"/>
+        <circle cx="14" cy="20" r="2" fill="#061008"/>
+        <rect x="18" y="16" width="9" height="2" rx="1" fill="#061008"/>
+        <rect x="18" y="21" width="6" height="2" rx="1" fill="#061008"/>
+      </svg>
+    </div>
+    <div class="logo-text">Seat<span>wise</span></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active">Events</div>
+    <div class="nav-link">My tickets</div>
+    <div class="nav-link">Venues</div>
+    <div class="nav-link">Notifications</div>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-primary">Get started</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="#6B6B88" stroke-width="2" stroke-linecap="round"/></svg>
+        Back to event
+      </div>
+      <div class="event-pill">
+        <div class="event-pill-name">Kigali Music Festival 2026</div>
+        <div class="event-pill-meta">Kigali Arena · Jul 15, 2026 · 18:00 EAT · VIP section selected</div>
+      </div>
+    </div>
+    <div class="timer-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#EF9F27" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="#EF9F27" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="timer-lbl">Reservation expires in</div>
+      <div class="timer-val">04:47</div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- SECTION PANEL -->
+    <div class="section-panel">
+      <div class="panel-title">Sections</div>
+
+      <div class="sec-btn active">
+        <div class="sec-btn-name">VIP</div>
+        <div class="sec-btn-info">
+          <div class="sec-btn-price">50,000 RWF</div>
+          <div class="sec-btn-avail">100 left</div>
+        </div>
+      </div>
+      <div class="sec-btn">
+        <div class="sec-btn-name">Premium</div>
+        <div class="sec-btn-info">
+          <div class="sec-btn-price">35,000 RWF</div>
+          <div class="sec-btn-avail">320 left</div>
+        </div>
+      </div>
+      <div class="sec-btn">
+        <div class="sec-btn-name">General</div>
+        <div class="sec-btn-info">
+          <div class="sec-btn-price">20,000 RWF</div>
+          <div class="sec-btn-avail">4,380 left</div>
+        </div>
+      </div>
+
+      <div class="sec-divider"></div>
+
+      <div class="legend-title">Seat status</div>
+      <div class="legend-items">
+        <div class="leg-item">
+          <div class="leg-swatch av" style="background:#1E4A1E;border:1.5px solid #39D353;"></div>
+          <div class="leg-lbl">Available</div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-swatch" style="background:#39D353;border-radius:4px;"></div>
+          <div class="leg-lbl">Selected by you</div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-swatch" style="background:#3A2008;border:1.5px solid #EF9F27;border-radius:4px;"></div>
+          <div class="leg-lbl">Locked — other user</div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-swatch" style="background:#1A1A26;border:1.5px solid #2A2A3A;border-radius:4px;"></div>
+          <div class="leg-lbl">Sold</div>
+        </div>
+      </div>
+
+      <div class="sec-divider"></div>
+      <div class="legend-title">Zoom</div>
+      <div class="zoom-row">
+        <div class="zoom-btn">−</div>
+        <div class="zoom-btn" style="color:#39D353;font-size:11px;font-weight:700;">100%</div>
+        <div class="zoom-btn">+</div>
+      </div>
+    </div>
+
+    <!-- SEAT MAP -->
+    <div class="map-area">
+      <div class="stage"><div class="stage-lbl">— Stage —</div></div>
+
+      <!-- VIP SECTION -->
+      <div class="section-label-row">
+        <div class="section-zone-line"></div>
+        <div class="section-zone-label">VIP section · 50,000 RWF per seat</div>
+        <div class="section-zone-line"></div>
+      </div>
+
+      <div class="seat-grid-wrap">
+        <div class="col-labels">
+          <div class="col-lbl">1</div><div class="col-lbl">2</div><div class="col-lbl">3</div><div class="col-lbl">4</div><div class="col-lbl">5</div>
+          <div class="seat-gap"></div>
+          <div class="col-lbl">6</div><div class="col-lbl">7</div><div class="col-lbl">8</div><div class="col-lbl">9</div><div class="col-lbl">10</div>
+          <div class="seat-gap"></div>
+          <div class="col-lbl">11</div><div class="col-lbl">12</div><div class="col-lbl">13</div><div class="col-lbl">14</div><div class="col-lbl">15</div>
+        </div>
+        <div class="seat-row"><div class="row-label">A</div><div class="seat av"></div><div class="seat av"></div><div class="seat sel"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat lk"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div></div>
+        <div class="seat-row"><div class="row-label">B</div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat sel"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div></div>
+        <div class="seat-row"><div class="row-label">C</div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div></div>
+        <div class="seat-row"><div class="row-label">D</div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div></div>
+        <div class="seat-row"><div class="row-label">E</div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div></div>
+      </div>
+
+      <!-- PREMIUM SECTION -->
+      <div class="section-label-row" style="margin-top:10px;">
+        <div class="section-zone-line"></div>
+        <div class="section-zone-label">Premium section · 35,000 RWF per seat</div>
+        <div class="section-zone-line"></div>
+      </div>
+
+      <div class="seat-grid-wrap">
+        <div class="seat-row"><div class="row-label">F</div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div></div>
+        <div class="seat-row"><div class="row-label">G</div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat so"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div></div>
+        <div class="seat-row"><div class="row-label">H</div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div></div>
+      </div>
+
+      <!-- GENERAL -->
+      <div class="section-label-row" style="margin-top:10px;">
+        <div class="section-zone-line"></div>
+        <div class="section-zone-label">General admission · 20,000 RWF per seat</div>
+        <div class="section-zone-line"></div>
+      </div>
+      <div class="seat-grid-wrap">
+        <div class="seat-row"><div class="row-label">I</div><div class="seat so"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat so"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div></div>
+        <div class="seat-row"><div class="row-label">J</div><div class="seat av"></div><div class="seat av"></div><div class="seat lk"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div><div class="seat-gap"></div><div class="seat av"></div><div class="seat so"></div><div class="seat av"></div><div class="seat av"></div><div class="seat av"></div></div>
+      </div>
+
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid #1A1A26;display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:12px;color:#6B6B88;">Click any <span style="color:#39D353;font-weight:700;">green seat</span> to select · Click again to deselect</div>
+        <div style="font-size:12px;color:#6B6B88;">Showing <span style="color:#fff;font-weight:700;">VIP + Premium + General</span> · Rows A–J</div>
+      </div>
+    </div>
+
+    <!-- ORDER PANEL -->
+    <div class="order-panel">
+      <div class="order-title">Selected seats <span class="seats-count-badge">2</span></div>
+      <div class="order-sub">Max 6 seats per booking</div>
+
+      <div class="selected-seats">
+        <div class="seat-tag">
+          <div class="seat-tag-info">
+            <div class="seat-tag-name">Seat A3</div>
+            <div class="seat-tag-section">VIP · Row A</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="seat-tag-price">50,000 RWF</div>
+            <div class="seat-tag-remove">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="#6B6B88" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="seat-tag">
+          <div class="seat-tag-info">
+            <div class="seat-tag-name">Seat B7</div>
+            <div class="seat-tag-section">VIP · Row B</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="seat-tag-price">50,000 RWF</div>
+            <div class="seat-tag-remove">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="#6B6B88" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="empty-seats" style="border-style:dashed;">
+          <div class="empty-txt">+ Select up to 4 more seats</div>
+        </div>
+      </div>
+
+      <div class="order-summary">
+        <div class="order-row"><div class="order-lbl">Seat A3 — VIP</div><div class="order-val">50,000 RWF</div></div>
+        <div class="order-row"><div class="order-lbl">Seat B7 — VIP</div><div class="order-val">50,000 RWF</div></div>
+        <div class="order-row"><div class="order-lbl">Service fee</div><div class="order-val">2,000 RWF</div></div>
+        <div class="order-div"></div>
+        <div class="order-total-row">
+          <div class="order-total-lbl">Total</div>
+          <div class="order-total-val">102,000 RWF</div>
+        </div>
+      </div>
+
+      <button class="btn-proceed">Proceed to payment →</button>
+      <button class="btn-clear">Clear selection</button>
+
+      <div class="secure-row">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V6l-8-4z" stroke="#3A3A52" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke="#3A3A52" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="secure-txt">Secured · MTN MoMo & Airtel Money</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const seats = document.querySelectorAll('.seat.av');
+seats.forEach(s => {
+  s.addEventListener('click', () => {
+    s.classList.toggle('sel');
+    s.classList.toggle('av');
+  });
+});
+document.querySelectorAll('.seat.sel').forEach(s => {
+  s.addEventListener('click', () => {
+    s.classList.toggle('av');
+    s.classList.toggle('sel');
+  });
+});
+</script>

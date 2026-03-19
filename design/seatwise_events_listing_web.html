@@ -1,0 +1,387 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#08090E;color:#fff;}
+
+.nav{background:#08090E;border-bottom:1px solid #1A1A26;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo-wrap{display:flex;align-items:center;gap:9px;}
+.logo-icon{background:#1A2E10;border-radius:9px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+.logo-text span{color:#39D353;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-size:13px;font-weight:500;color:#6B6B88;cursor:pointer;}
+.nav-link.active{color:#fff;position:relative;}
+.nav-link.active::after{content:'';position:absolute;bottom:-22px;left:0;right:0;height:2px;background:#39D353;border-radius:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-ghost{background:transparent;color:#B0B0C8;font-size:13px;font-weight:600;padding:8px 18px;border-radius:9px;border:1px solid #2A2A3A;cursor:pointer;}
+.btn-primary{background:#39D353;color:#061008;font-size:13px;font-weight:700;padding:9px 20px;border-radius:9px;border:none;cursor:pointer;}
+.notif-btn{width:36px;height:36px;background:#111120;border:1px solid #1E1E2E;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;}
+.notif-dot{width:7px;height:7px;background:#E24B4A;border-radius:50%;position:absolute;top:6px;right:6px;border:1.5px solid #08090E;}
+
+.page-wrap{max-width:1280px;margin:0 auto;padding:40px 48px;}
+
+.page-header{margin-bottom:32px;}
+.page-title{font-size:32px;font-weight:800;color:#fff;margin-bottom:8px;}
+.page-sub{font-size:14px;color:#6B6B88;}
+
+.layout{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start;}
+
+/* SIDEBAR FILTERS */
+.sidebar{background:#111120;border:1px solid #1E1E2E;border-radius:18px;padding:24px;}
+.filter-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;}
+.filter-clear{font-size:11px;color:#39D353;cursor:pointer;font-weight:600;}
+.filter-section{margin-bottom:24px;}
+.filter-section-title{font-size:10px;font-weight:700;color:#6B6B88;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+.filter-options{display:flex;flex-direction:column;gap:8px;}
+.filter-opt{display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.filter-opt-left{display:flex;align-items:center;gap:8px;}
+.check{width:16px;height:16px;border-radius:4px;border:1.5px solid #2A2A3A;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.check.on{background:#39D353;border-color:#39D353;}
+.filter-opt-lbl{font-size:13px;color:#B0B0C8;}
+.filter-count{font-size:10px;color:#3A3A52;background:#1A1A2E;padding:2px 7px;border-radius:10px;}
+.divider{border:none;border-top:1px solid #1A1A26;margin:20px 0;}
+.price-range{margin-top:8px;}
+.price-row{display:flex;justify-content:space-between;margin-bottom:8px;}
+.price-val{font-size:12px;font-weight:700;color:#39D353;}
+.range-track{height:4px;background:#1A1A2E;border-radius:2px;position:relative;margin:8px 0;}
+.range-fill{position:absolute;left:10%;right:25%;height:100%;background:#39D353;border-radius:2px;}
+.range-thumb{position:absolute;width:14px;height:14px;background:#39D353;border-radius:50%;top:50%;transform:translateY(-50%);cursor:pointer;}
+.date-opts{display:flex;flex-direction:column;gap:6px;}
+.date-opt{padding:8px 12px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;color:#6B6B88;}
+.date-opt.active{background:rgba(57,211,83,.1);color:#39D353;border:1px solid rgba(57,211,83,.2);}
+.date-opt:not(.active){border:1px solid transparent;}
+
+/* MAIN CONTENT */
+.main{}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;}
+.search-box{background:#111120;border:1.5px solid #2A2A3A;border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:10px;flex:1;max-width:400px;}
+.search-box input{background:transparent;border:none;outline:none;font-size:13px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;width:100%;}
+.search-box input::placeholder{color:#3A3A52;}
+.toolbar-right{display:flex;align-items:center;gap:10px;}
+.sort-select{background:#111120;border:1px solid #2A2A3A;border-radius:10px;padding:9px 14px;font-size:12px;color:#B0B0C8;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer;}
+.view-btns{display:flex;background:#111120;border:1px solid #2A2A3A;border-radius:10px;overflow:hidden;}
+.view-btn{padding:9px 12px;cursor:pointer;border:none;background:transparent;}
+.view-btn.active{background:#1A1A2E;}
+.results-count{font-size:13px;color:#6B6B88;margin-bottom:16px;}
+.results-count span{color:#fff;font-weight:700;}
+
+/* CHIPS ROW */
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.chip{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #2A2A3A;color:#6B6B88;background:transparent;}
+.chip.active{background:#39D353;color:#061008;border-color:#39D353;}
+
+/* EVENTS GRID */
+.events-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+
+.card-ev{border-radius:16px;overflow:hidden;background:#111120;border:1px solid #1E1E2E;transition:border-color .2s;}
+.card-ev:hover{border-color:#39D353;}
+.card-ev-img-wrap{position:relative;}
+.card-ev-img{width:100%;height:180px;object-fit:cover;display:block;}
+.card-ev-badge{position:absolute;top:12px;left:12px;}
+.card-ev-wishlist{position:absolute;top:12px;right:12px;width:30px;height:30px;background:rgba(8,9,14,.7);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.card-ev-body{padding:16px;}
+.card-ev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.cat-pill{font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.cat-concert{background:rgba(57,211,83,.12);color:#39D353;}
+.cat-sports{background:rgba(55,138,221,.12);color:#85B7EB;}
+.cat-conf{background:rgba(239,159,39,.12);color:#EF9F27;}
+.cat-theatre{background:rgba(212,83,126,.12);color:#ED93B1;}
+.cat-festival{background:rgba(93,202,165,.12);color:#5DCAA5;}
+.card-ev-date{font-size:10px;color:#6B6B88;}
+.card-ev-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:5px;line-height:1.3;}
+.card-ev-venue{font-size:11px;color:#6B6B88;margin-bottom:12px;display:flex;align-items:center;gap:4px;}
+.card-ev-footer{display:flex;justify-content:space-between;align-items:center;}
+.card-ev-price{font-size:15px;font-weight:800;color:#39D353;}
+.card-ev-seats{font-size:10px;color:#6B6B88;}
+.btn-book-sm{background:#39D353;color:#061008;font-size:11px;font-weight:800;padding:8px 16px;border-radius:9px;border:none;cursor:pointer;}
+
+/* FEATURED ROW */
+.card-featured-wide{border-radius:16px;overflow:hidden;background:#111120;border:1px solid #39D353;display:flex;margin-bottom:18px;}
+.card-fw-img{width:280px;height:180px;object-fit:cover;display:block;flex-shrink:0;}
+.card-fw-body{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;}
+.card-fw-tag{font-size:10px;font-weight:700;color:#39D353;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.card-fw-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:6px;}
+.card-fw-meta{font-size:11px;color:#6B6B88;margin-bottom:12px;}
+.card-fw-sections{display:flex;gap:8px;margin-bottom:16px;}
+.fw-sec{background:#0E0E1A;border:1px solid #2A2A3A;border-radius:9px;padding:7px 12px;text-align:center;}
+.fw-sec-name{font-size:9px;color:#6B6B88;}
+.fw-sec-price{font-size:12px;font-weight:800;color:#fff;}
+.fw-sec.sel{border-color:#39D353;background:rgba(57,211,83,.06);}
+.fw-sec.sel .fw-sec-price{color:#39D353;}
+.card-fw-footer{display:flex;justify-content:space-between;align-items:center;}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:32px;}
+.page-btn{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;border:1px solid #2A2A3A;color:#6B6B88;background:transparent;}
+.page-btn.active{background:#39D353;color:#061008;border-color:#39D353;}
+.page-btn:hover:not(.active){border-color:#39D353;color:#39D353;}
+</style>
+
+<div style="background:#08090E;">
+
+<!-- NAV -->
+<div class="nav">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+        <path d="M6 14C6 12.9 6.9 12 8 12H32C33.1 12 34 12.9 34 14V18C32.9 18 32 18.9 32 20C32 21.1 32.9 22 34 22V26C34 27.1 33.1 28 32 28H8C6.9 28 6 27.1 6 26V22C7.1 22 8 21.1 8 20C8 18.9 7.1 18 6 18V14Z" fill="#39D353"/>
+        <circle cx="14" cy="20" r="2" fill="#061008"/>
+        <rect x="18" y="16" width="9" height="2" rx="1" fill="#061008"/>
+        <rect x="18" y="21" width="6" height="2" rx="1" fill="#061008"/>
+      </svg>
+    </div>
+    <div class="logo-text">Seat<span>wise</span></div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active">Events</div>
+    <div class="nav-link">My tickets</div>
+    <div class="nav-link">Venues</div>
+    <div class="nav-link">Notifications</div>
+  </div>
+  <div class="nav-right">
+    <div class="notif-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#B0B0C8" stroke-width="1.8" stroke-linecap="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="#B0B0C8" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div class="notif-dot"></div>
+    </div>
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-primary">Get started</button>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">All events</div>
+    <div class="page-sub">Discover and book seats for events across East Africa — sorted by upcoming date</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="filter-title">Filters <span class="filter-clear">Clear all</span></div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Category</div>
+        <div class="filter-options">
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check on"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#061008" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="filter-opt-lbl">All categories</div></div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check on"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#061008" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="filter-opt-lbl">Concerts</div></div>
+            <div class="filter-count">142</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Sports</div></div>
+            <div class="filter-count">87</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Theatre</div></div>
+            <div class="filter-count">34</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Conference</div></div>
+            <div class="filter-count">56</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Festivals</div></div>
+            <div class="filter-count">28</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Comedy</div></div>
+            <div class="filter-count">19</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Date</div>
+        <div class="date-opts">
+          <div class="date-opt active">Today</div>
+          <div class="date-opt">This weekend</div>
+          <div class="date-opt">This month</div>
+          <div class="date-opt">Next month</div>
+          <div class="date-opt">Pick a date range</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Price range (RWF)</div>
+        <div class="price-range">
+          <div class="price-row"><span class="price-val">0 RWF</span><span class="price-val">100,000 RWF</span></div>
+          <div class="range-track">
+            <div class="range-fill"></div>
+            <div class="range-thumb" style="left:calc(10% - 7px);"></div>
+            <div class="range-thumb" style="left:calc(75% - 7px);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="filter-section" style="margin-bottom:0;">
+        <div class="filter-section-title">City</div>
+        <div class="filter-options">
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check on"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#061008" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="filter-opt-lbl">Kigali</div></div>
+            <div class="filter-count">310</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Nairobi</div></div>
+            <div class="filter-count">128</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Kampala</div></div>
+            <div class="filter-count">74</div>
+          </div>
+          <div class="filter-opt">
+            <div class="filter-opt-left"><div class="check"></div><div class="filter-opt-lbl">Other cities</div></div>
+            <div class="filter-count">48</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#3A3A52" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="#3A3A52" stroke-width="2" stroke-linecap="round"/></svg>
+          <input placeholder="Search events, artists, venues..."/>
+        </div>
+        <div class="toolbar-right">
+          <select class="sort-select">
+            <option>Sort: Date (soonest)</option>
+            <option>Sort: Price (low to high)</option>
+            <option>Sort: Price (high to low)</option>
+            <option>Sort: Most popular</option>
+          </select>
+          <div class="view-btns">
+            <div class="view-btn active">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="#39D353" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="#39D353" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="#39D353" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="#39D353" stroke-width="1.8"/></svg>
+            </div>
+            <div class="view-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="#6B6B88" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHIPS -->
+      <div class="chips-row">
+        <div class="chip active">All</div>
+        <div class="chip">Concerts</div>
+        <div class="chip">Sports</div>
+        <div class="chip">Theatre</div>
+        <div class="chip">Conference</div>
+        <div class="chip">Festivals</div>
+        <div class="chip">Comedy</div>
+      </div>
+
+      <div class="results-count">Showing <span>560 events</span> in Kigali · sorted by date</div>
+
+      <!-- FEATURED WIDE CARD -->
+      <div class="card-featured-wide">
+        <img class="card-fw-img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=560&q=80" alt="festival"/>
+        <div class="card-fw-body">
+          <div>
+            <div class="card-fw-tag">
+              <div style="width:6px;height:6px;background:#39D353;border-radius:50%;"></div>
+              Featured · Concerts
+            </div>
+            <div class="card-fw-title">Kigali Music Festival 2026</div>
+            <div class="card-fw-meta">Kigali Arena, KN 4 Ave · Jul 15, 2026 · 18:00 EAT · 10,000 capacity</div>
+            <div class="card-fw-sections">
+              <div class="fw-sec sel"><div class="fw-sec-name">VIP</div><div class="fw-sec-price">50,000 RWF</div></div>
+              <div class="fw-sec"><div class="fw-sec-name">Premium</div><div class="fw-sec-price">35,000 RWF</div></div>
+              <div class="fw-sec"><div class="fw-sec-name">General</div><div class="fw-sec-price">20,000 RWF</div></div>
+            </div>
+          </div>
+          <div class="card-fw-footer">
+            <div style="font-size:11px;color:#6B6B88;">4,800 seats available</div>
+            <button class="btn-primary" style="font-size:13px;padding:10px 22px;border-radius:10px;">Book now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID -->
+      <div class="events-grid">
+        <div class="card-ev">
+          <div class="card-ev-img-wrap">
+            <img class="card-ev-img" src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=500&q=80" alt="sports"/>
+            <div class="card-ev-badge"><span class="cat-pill cat-sports">Sports</span></div>
+            <div class="card-ev-wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#B0B0C8" stroke-width="1.5"/></svg></div>
+          </div>
+          <div class="card-ev-body">
+            <div class="card-ev-top"><span style="font-size:10px;color:#6B6B88;">Aug 2, 2026</span></div>
+            <div class="card-ev-title">APR FC vs Rayon Sports</div>
+            <div class="card-ev-venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#6B6B88" stroke-width="1.5"/></svg>Amahoro Stadium · 15:00 EAT</div>
+            <div class="card-ev-footer"><div class="card-ev-price">From 5,000 RWF</div><button class="btn-book-sm">Book</button></div>
+          </div>
+        </div>
+
+        <div class="card-ev">
+          <div class="card-ev-img-wrap">
+            <img class="card-ev-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80" alt="conf"/>
+            <div class="card-ev-badge"><span class="cat-pill cat-conf">Conference</span></div>
+            <div class="card-ev-wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#B0B0C8" stroke-width="1.5"/></svg></div>
+          </div>
+          <div class="card-ev-body">
+            <div class="card-ev-top"><span style="font-size:10px;color:#6B6B88;">Sep 10, 2026</span></div>
+            <div class="card-ev-title">Rwanda Tech Summit 2026</div>
+            <div class="card-ev-venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#6B6B88" stroke-width="1.5"/></svg>Kigali Convention Centre</div>
+            <div class="card-ev-footer"><div class="card-ev-price">From 50,000 RWF</div><button class="btn-book-sm">Book</button></div>
+          </div>
+        </div>
+
+        <div class="card-ev">
+          <div class="card-ev-img-wrap">
+            <img class="card-ev-img" src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=500&q=80" alt="theatre"/>
+            <div class="card-ev-badge"><span class="cat-pill cat-theatre">Theatre</span></div>
+            <div class="card-ev-wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#B0B0C8" stroke-width="1.5"/></svg></div>
+          </div>
+          <div class="card-ev-body">
+            <div class="card-ev-top"><span style="font-size:10px;color:#6B6B88;">Oct 3, 2026</span></div>
+            <div class="card-ev-title">Isoko Cultural Night</div>
+            <div class="card-ev-venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#6B6B88" stroke-width="1.5"/></svg>Inema Arts Center · 19:00 EAT</div>
+            <div class="card-ev-footer"><div class="card-ev-price">From 10,000 RWF</div><button class="btn-book-sm">Book</button></div>
+          </div>
+        </div>
+
+        <div class="card-ev">
+          <div class="card-ev-img-wrap">
+            <img class="card-ev-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&q=80" alt="festival"/>
+            <div class="card-ev-badge"><span class="cat-pill cat-festival">Festival</span></div>
+            <div class="card-ev-wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#B0B0C8" stroke-width="1.5"/></svg></div>
+          </div>
+          <div class="card-ev-body">
+            <div class="card-ev-top"><span style="font-size:10px;color:#6B6B88;">Nov 1, 2026</span></div>
+            <div class="card-ev-title">Nyamata Cultural Festival</div>
+            <div class="card-ev-venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#6B6B88" stroke-width="1.5"/></svg>Nyamata · Eastern Province</div>
+            <div class="card-ev-footer"><div class="card-ev-price">Free</div><button class="btn-book-sm">Book</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <div class="page-btn">←</div>
+        <div class="page-btn active">1</div>
+        <div class="page-btn">2</div>
+        <div class="page-btn">3</div>
+        <div class="page-btn" style="width:auto;padding:0 10px;">...</div>
+        <div class="page-btn">24</div>
+        <div class="page-btn">→</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>

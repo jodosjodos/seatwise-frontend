@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* SEATWISE THEME COLORS */
+  
+  /* Backgrounds */
+  --color-bg-base: #08090E;
+  --color-bg-card: #111120;
+  --color-bg-inner: #0E0E1A;
+  --color-bg-nav: #08090E;
+  --color-bg-footer: #0D0D16;
+  
+  /* Specific UI Backgrounds */
+  --color-bg-logo: #1A2E10;
+  --color-bg-pagination: #1A1A2E;
+  --color-bg-timer: #1A1208;
+  --color-bg-seat-avail: #1E4A1E;
+  --color-bg-seat-locked: #3A2008;
+  --color-bg-seat-sold: #1A1A26;
+  --color-bg-seat-tag: #0E1A0A;
+  
+  /* Primary */
+  --color-primary-green: #39D353;
+  --color-primary-green-hover: #31B948;
+  --color-primary-bg-light: rgba(57, 211, 83, 0.1);
+  --color-primary-border-light: rgba(57, 211, 83, 0.2);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Accents / Category Branding */
+  --color-cat-sports: #85B7EB;
+  --color-cat-sports-bg: rgba(55, 138, 221, 0.12);
+  --color-cat-conf: #EF9F27;
+  --color-cat-conf-bg: rgba(239, 159, 39, 0.12);
+  --color-cat-theatre: #ED93B1;
+  --color-cat-theatre-bg: rgba(212, 83, 126, 0.12);
+  --color-cat-fest: #5DCAA5;
+  --color-cat-fest-bg: rgba(93, 202, 165, 0.12);
+  --color-error: #E24B4A;
+  --color-mtn-yellow: #FFCC00;
+  --color-airtel-red: #E4002B;
+
+  /* Borders & Dividers */
+  --color-border-subtle: #1A1A26;
+  --color-border-card: #1E1E2E;
+  --color-border-input: #2A2A3A;
+  --color-border-timer: #3A2A10;
+
+  /* Text Colors */
+  --color-text-main: #FFFFFF;
+  --color-text-muted-light: #B0B0C8;
+  --color-text-muted: #6B6B88;
+  --color-text-muted-dark: #3A3A52;
+  --color-text-muted-darker: #3A3A50;
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+}
+
+/* Base resets & utilities based on design */
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
