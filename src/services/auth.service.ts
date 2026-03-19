@@ -8,7 +8,7 @@ export const authService = {
   /**
    * Logs a user in and sets up their session.
    */
-  async login(email: string, _password: string): Promise<boolean> {
+  async login(email: string): Promise<boolean> {
     try {
       // Logic for authentication, e.g., posting to /api/auth/login
       console.log(`Authenticating ${email}...`);
