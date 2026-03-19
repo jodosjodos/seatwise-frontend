@@ -2,8 +2,14 @@ import { Button } from '@/ui/Button';
 import { Icons } from '@/ui/Icons';
 import { Badge } from '@/ui/Badge';
 import { EventCard } from '@/components/events/EventCard';
+import { mockEvents, getFeaturedEvents } from '@/data/events';
 
 export default function Home() {
+  const featuredEvent = getFeaturedEvents()[0];
+  const listEvents = mockEvents.filter(e => !e.isFeatured);
+  const otherFeatured = listEvents.slice(0, 3);
+  const upcomingEvents = listEvents.slice(3, 6);
+
   return (
     <div className="w-full">
       {/* HERO */}
@@ -47,14 +53,14 @@ export default function Home() {
         </div>
         <div className="relative">
           <img 
-            src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=80" 
+            src={featuredEvent?.image || "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=80"}
             alt="festival"
             className="w-full h-[360px] object-cover rounded-[22px] block"
           />
           <div className="absolute bottom-4 left-4 bg-[rgba(8,9,14,0.85)] backdrop-blur-md border border-border-input rounded-[14px] px-[18px] py-[14px]">
-            <div className="text-[13px] font-bold text-white mb-0.5">Kigali Music Festival 2026</div>
-            <div className="text-[11px] text-text-muted mb-2">Kigali Arena · Jul 15 · 18:00 EAT</div>
-            <div className="text-[15px] font-extrabold text-primary-green">From 20,000 RWF</div>
+            <div className="text-[13px] font-bold text-white mb-0.5">{featuredEvent?.title || 'Kigali Music Festival 2026'}</div>
+            <div className="text-[11px] text-text-muted mb-2">{featuredEvent?.venue?.split(',')[0]} · {featuredEvent?.date?.split(',')[0]} · {featuredEvent?.time}</div>
+            <div className="text-[15px] font-extrabold text-primary-green">{featuredEvent?.price || 'From 20,000 RWF'}</div>
           </div>
           <Badge variant="featured" className="absolute top-[18px] right-[18px]">Featured</Badge>
         </div>
@@ -84,55 +90,20 @@ export default function Home() {
           <div className="text-[13px] font-semibold text-primary-green cursor-pointer">View all →</div>
         </div>
         <div className="grid grid-cols-2 gap-5">
-          <EventCard 
-            id="ev-1"
-            title="Kigali Music Festival 2026"
-            category="concerts"
-            date="Jul 15, 2026"
-            time="18:00 EAT"
-            venue="Kigali Arena, KN 4 Ave"
-            price="From 20,000 RWF"
-            image="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80"
-            isFeatured
-            layout="featured"
-            seats={4800}
-            sections={[
-              { name: 'VIP', price: '50,000 RWF', selected: true },
-              { name: 'Premium', price: '35,000 RWF' },
-              { name: 'General', price: '20,000 RWF' }
-            ]}
-          />
+          {featuredEvent && (
+            <EventCard 
+              {...featuredEvent}
+              layout="featured"
+            />
+          )}
           <div className="flex flex-col gap-5">
-            <EventCard 
-              id="ev-2"
-              title="APR FC vs Rayon Sports"
-              category="sports"
-              date="Aug 2, 2026"
-              venue="Amahoro Stadium"
-              price="From 5,000 RWF"
-              image="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=300&q=80"
-              layout="small"
-            />
-            <EventCard 
-              id="ev-3"
-              title="Rwanda Tech Summit 2026"
-              category="conference"
-              date="Sep 10"
-              venue="Kigali Convention Centre"
-              price="From 50,000 RWF"
-              image="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=300&q=80"
-              layout="small"
-            />
-            <EventCard 
-              id="ev-4"
-              title="Isoko Cultural Night"
-              category="theatre"
-              date="Oct 3, 2026"
-              venue="Inema Arts Center"
-              price="From 10,000 RWF"
-              image="https://images.unsplash.com/photo-1503095396549-807759245b35?w=300&q=80"
-              layout="small"
-            />
+            {otherFeatured.map(event => (
+              <EventCard 
+                key={event.id}
+                {...event}
+                layout="small"
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -144,41 +115,13 @@ export default function Home() {
           <div className="text-[13px] font-semibold text-primary-green cursor-pointer">View all →</div>
         </div>
         <div className="grid grid-cols-3 gap-4">
-          <EventCard 
-            id="ev-5"
-            title="Kigali Jazz Festival"
-            category="concerts"
-            date="Jul 15"
-            time="19:00 EAT"
-            venue="Kigali Serena Hotel"
-            price="15,000 RWF"
-            image="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500&q=80"
-            layout="upcoming"
-            seats={320}
-          />
-          <EventCard 
-            id="ev-6"
-            title="Kigali Marathon 2026"
-            category="sports"
-            date="Aug 10"
-            time="06:00 EAT"
-            venue="City of Kigali"
-            price="8,000 RWF"
-            image="https://images.unsplash.com/photo-1543351611-58f69d7c1781?w=500&q=80"
-            layout="upcoming"
-            seats={2400}
-          />
-          <EventCard 
-            id="ev-7"
-            title="Nyamata Cultural Festival"
-            category="festival"
-            date="Sep 5"
-            venue="Nyamata · Eastern Province"
-            price="Free"
-            image="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&q=80"
-            layout="upcoming"
-            seats={5000} /* > 1000 handles Open logic inside EventCard */
-          />
+          {upcomingEvents.map(event => (
+            <EventCard 
+              key={event.id}
+              {...event}
+              layout="upcoming"
+            />
+          ))}
         </div>
       </section>
 
