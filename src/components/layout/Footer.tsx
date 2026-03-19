@@ -1,21 +1,12 @@
 import Link from 'next/link';
+import { Logo } from '../ui/Logo';
 
 export function Footer() {
   return (
     <div className="bg-bg-footer border-t border-border-subtle px-12 py-10 mt-16">
       <div className="max-w-[1280px] mx-auto grid grid-cols-4 gap-10 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2 cursor-pointer">
-            <div className="bg-bg-logo rounded-lg w-8 h-8 flex items-center justify-center">
-              <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
-                <path d="M6 14C6 12.9 6.9 12 8 12H32C33.1 12 34 12.9 34 14V18C32.9 18 32 18.9 32 20C32 21.1 32.9 22 34 22V26C34 27.1 33.1 28 32 28H8C6.9 28 6 27.1 6 26V22C7.1 22 8 21.1 8 20C8 18.9 7.1 18 6 18V14Z" fill="#39D353"/>
-                <circle cx="14" cy="20" r="2" fill="#061008"/>
-              </svg>
-            </div>
-            <div className="text-[17px] font-extrabold text-text-main tracking-tight">
-              Seat<span className="text-primary-green">wise</span>
-            </div>
-          </div>
+          <Logo variant="navbar" className="gap-2!" />
           <div className="text-xs text-text-muted mt-2.5 max-w-[220px] leading-[1.6]">
             East Africa&apos;s trusted platform for discovering and booking event tickets. Rwanda · Kenya · Uganda.
           </div>

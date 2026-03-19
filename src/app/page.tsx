@@ -72,7 +72,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="relative group perspective-1000">
+        <Link href={`/events/${featuredEvent?.id || mockEvents[0].id}`} className="relative group perspective-1000 block cursor-pointer">
           <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02] group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_-10px_rgba(57,211,83,0.2)] rounded-[22px]">
             <img 
               src={featuredEvent?.image || mockEvents[0].image}
@@ -87,7 +87,7 @@ export default function Home() {
             </div>
             <Badge variant="featured" className="absolute top-[18px] right-[18px] shadow-lg">Featured</Badge>
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* CATEGORIES */}

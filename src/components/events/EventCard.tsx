@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import Link from 'next/link';
 import { Badge } from '@/ui/Badge';
@@ -56,7 +58,7 @@ export function EventCard(props: EventCardProps) {
           )}
           <div className="flex justify-between items-center">
             {seats !== undefined && <div className="text-[11px] text-text-muted">{seats.toLocaleString()} seats available</div>}
-            <Button size="md" className="py-[11px] px-6 rounded-[12px] text-[13px] font-extrabold pointer-events-none">Book now</Button>
+            {/* <Button size="md" className="py-[11px] px-6 rounded-[12px] text-[13px] font-extrabold pointer-events-none">Book now</Button> */}
           </div>
         </div>
       </Link>
@@ -77,7 +79,7 @@ export function EventCard(props: EventCardProps) {
           </div>
           <div className="flex justify-between items-center mt-1.5">
             <div className="text-[13px] font-extrabold text-primary-green">{price}</div>
-            <button className="bg-transparent border border-primary-green text-primary-green text-[10px] font-bold py-[5px] px-3 rounded-lg pointer-events-none">Book</button>
+            {/* <button className="bg-transparent border border-primary-green text-primary-green text-[10px] font-bold py-[5px] px-3 rounded-lg pointer-events-none">Book</button> */}
           </div>
         </div>
       </Link>
