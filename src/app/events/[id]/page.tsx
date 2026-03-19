@@ -6,7 +6,8 @@ import { Button } from '@/ui/Button';
 import { EventCard } from '@/components/events/EventCard';
 import { getEventById, mockEvents } from '@/data/events';
 
-export default function EventDetailPage({ params }: { params: { id: string } }) {
+export default async function EventDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const event = getEventById(params.id);
   
   if (!event) {
@@ -42,7 +43,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
               alt={event.title} 
               className="w-full h-[400px] object-cover block"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,9,14,0.8)] to-transparent pointer-events-none"></div>
+            <div className="absolute inset-0 bg-linear-to-t from-[rgba(8,9,14,0.8)] to-transparent pointer-events-none"></div>
             
             <div className="absolute top-5 left-5 flex gap-2">
               {event.isFeatured && <Badge variant="featured">Featured</Badge>}
@@ -84,7 +85,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
             )}
           </div>
 
-          <hr className="border-t border-border-subtle my-7 border-none h-[1px] bg-border-subtle" />
+          <hr className="border-t border-border-subtle my-7 border-none h-px bg-border-subtle" />
 
           {/* ABOUT */}
           <h2 className="text-[18px] font-extrabold text-white mb-4">About this event</h2>
@@ -99,7 +100,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
             ))}
           </div>
 
-          <hr className="border-t border-border-subtle my-7 border-none h-[1px] bg-border-subtle" />
+          <hr className="border-t border-border-subtle my-7 border-none h-px bg-border-subtle" />
 
           {/* RELATED */}
           <h2 className="text-[18px] font-extrabold text-white mb-4">More events you may like</h2>
@@ -170,7 +171,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
                 <span className="text-xs text-text-muted">Service fee</span>
                 <span className="text-xs text-text-muted-light font-semibold">2,000 RWF</span>
               </div>
-              <hr className="border-t border-bg-pagination my-2.5 border-none h-[1px] bg-bg-pagination" />
+              <hr className="border-t border-bg-pagination my-2.5 border-none h-px bg-bg-pagination" />
               <div className="flex justify-between items-center mt-1">
                 <span className="text-[13px] font-bold text-white">Total</span>
                 <span className="text-[16px] font-extrabold text-primary-green">-- RWF</span>
@@ -178,7 +179,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
             </div>
 
             <Link href={`/events/${params.id}/seats`}>
-              <Button size="lg" className="w-full mb-2.5 !py-[15px] !rounded-[13px]">Choose exact seats on map →</Button>
+              <Button size="lg" className="w-full mb-2.5 py-[15px]! rounded-[13px]!">Choose exact seats on map →</Button>
             </Link>
 
           </div>

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from 'next/link';
+import { use } from 'react';
 
-export default function SeatMapPage({ params }: { params: { id: string } }) {
+export default function SeatMapPage(props: { params: Promise<{ id: string }> }) {
+  const params = use(props.params);
   // Array lengths for loops
   const renderSeats = (count: number, classes: string[]) => {
     return Array(count).fill(0).map((_, i) => (
@@ -85,8 +87,8 @@ export default function SeatMapPage({ params }: { params: { id: string } }) {
             </div>
           </div>
 
-          <hr className="border-t border-border-subtle my-3.5 border-none h-[1px] bg-border-subtle" />
-          <div className="text-[10px] font-bold text-text-muted uppercase tracking-[0.1em] mb-2.5">Zoom</div>
+          <hr className="border-t border-border-subtle my-3.5 border-none h-px bg-border-subtle" />
+          <div className="text-[10px] font-bold text-text-muted uppercase tracking-widest mb-2.5">Zoom</div>
           <div className="flex gap-1.5 mt-3.5">
             <button className="flex-1 bg-bg-inner border border-border-input rounded-lg py-[7px] text-center text-base font-bold text-text-muted-light cursor-pointer hover:bg-border-input">−</button>
             <button className="flex-1 bg-bg-inner border border-border-input rounded-lg py-[7px] text-center text-[11px] font-bold text-primary-green cursor-pointer">100%</button>
@@ -102,9 +104,9 @@ export default function SeatMapPage({ params }: { params: { id: string } }) {
 
           {/* VIP */}
           <div className="flex items-center gap-2 mb-2.5">
-            <div className="flex-1 h-[1px] bg-border-subtle"></div>
-            <div className="text-[10px] font-bold text-text-muted uppercase tracking-[0.08em]">VIP section · 50,000 RWF per seat</div>
-            <div className="flex-1 h-[1px] bg-border-subtle"></div>
+            <div className="flex-1 h-px bg-border-subtle"></div>
+            <div className="text-[10px] font-bold text-text-muted uppercase tracking-widest">VIP section · 50,000 RWF per seat</div>
+            <div className="flex-1 h-px bg-border-subtle"></div>
           </div>
 
           <div className="mb-5 overflow-auto pb-4">
@@ -202,7 +204,7 @@ export default function SeatMapPage({ params }: { params: { id: string } }) {
               <span className="text-xs text-text-muted">Service fee</span>
               <span className="text-xs text-text-muted-light font-semibold">2,000 RWF</span>
             </div>
-            <hr className="border-t border-border-subtle my-2.5 border-none h-[1px] bg-border-subtle" />
+            <hr className="border-t border-border-subtle my-2.5 border-none h-px bg-border-subtle" />
             <div className="flex justify-between items-center">
               <span className="text-[14px] font-bold text-white">Total</span>
               <span className="text-[18px] font-extrabold text-primary-green">102,000 RWF</span>

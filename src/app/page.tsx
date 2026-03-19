@@ -3,6 +3,7 @@ import { Icons } from '@/ui/Icons';
 import { Badge } from '@/ui/Badge';
 import { EventCard } from '@/components/events/EventCard';
 import { mockEvents, getFeaturedEvents } from '@/data/events';
+import Link from 'next/link';
 
 export default function Home() {
   const featuredEvent = getFeaturedEvents()[0];
@@ -87,7 +88,7 @@ export default function Home() {
       <section className="max-w-[1280px] mx-auto px-12 pb-14">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-[22px] font-extrabold text-white">Featured events</h2>
-          <div className="text-[13px] font-semibold text-primary-green cursor-pointer">View all →</div>
+          <Link href="/events" className="text-[13px] font-semibold  text-primary-green underline cursor-pointer">View all →</Link>
         </div>
         <div className="grid grid-cols-2 gap-5">
           {featuredEvent && (
@@ -112,7 +113,7 @@ export default function Home() {
       <section className="max-w-[1280px] mx-auto px-12 pb-14">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-[22px] font-extrabold text-white">Upcoming events</h2>
-          <div className="text-[13px] font-semibold text-primary-green cursor-pointer">View all →</div>
+          <Link href="/events" className="text-[13px] font-semibold underline text-primary-green cursor-pointer">View all →</Link>
         </div>
         <div className="grid grid-cols-3 gap-4">
           {upcomingEvents.map(event => (
